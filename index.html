@@ -14,11 +14,7 @@
 <meta property="og:description" content="Travel, college life, fun and daily vlogs by Sourav Das from Contai, West Bengal.">
 <meta property="og:image" content="images/sourav.jpg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-
-
-
 <meta name="google-site-verification" content="JNprVgXB2g-R2yHl4FGiJymHKbf5y8RKkURMfJ6qLUA" />
-
 <meta property="og:url" content="https://www.yourwebsite.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070910">
@@ -31,7 +27,6 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root{
   --bg:#070910;
@@ -380,7 +375,6 @@ body {
 </style>
 </head>
 <body>
-
 <nav class="navbar navbar-expand-lg fixed-top">
   <div class="container">
     <a class="navbar-brand" href="#home"><i class="bi bi-youtube"></i><span class="whhh">Vlogs with </span><span class="accent">Sourav</span></a>
@@ -397,7 +391,6 @@ body {
     </div>
   </div>
 </nav>
-
 <!-- HOME: scroll lifts the hand & camera to the eye and triggers shutter flash -->
 <section id="home">
   <div class="hero-stick">
@@ -406,7 +399,6 @@ body {
         <div class="photo-frame">
           <img class="portrait" src="image.png" alt="Sourav Das, vlogger from Contai, West Bengal">
           <div id="flash"></div>
-
           <div id="cam" aria-hidden="true">
             <div class="cam-bob">
               <!-- আপনার ফটোশপে কাটা আলাদা হাত+ক্যামেরা PNG থাকলে নিচের SVG বাদ দিয়ে এই লাইনটি চালু করুন:
@@ -436,7 +428,6 @@ body {
             </div>
           </div>
         </div>
-
         <div class="hero-text">
           <div class="welcome">Welcome to</div>
           <h1>Vlogs with <span>Sourav</span></h1>
@@ -448,7 +439,6 @@ body {
     <div class="scroll-hint"><i class="bi bi-chevron-double-down"></i> Scroll</div>
   </div>
 </section>
-
 <!-- ABOUT -->
 <section id="about" class="py-5">
   <div class="container">
@@ -474,7 +464,6 @@ body {
     </div>
   </div>
 </section>
-
 <!-- FOLLOW -->
 <section id="follow" class="follow py-5">
   <div class="container">
@@ -489,7 +478,6 @@ body {
     <p class="brush fs-3 mt-4" data-aos="fade-up">Let's Grow Together...</p>
   </div>
 </section>
-
 <!-- CONTACT -->
 <section id="contact" class="contact py-5 text-center">
   <div class="container" data-aos="fade-up">
@@ -500,7 +488,6 @@ body {
     <a class="btn-main d-inline-block" href="tel:+91 6294 580 559"><i class="fa-solid fa-phone"></i>+91 6294 580 559</a>
   </div>
 </section>
-
 <footer>
   <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
     <span>&copy; 2026 Vlogs with Sourav. All Rights Reserved.</span>
@@ -515,7 +502,6 @@ body {
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
 AOS.init({duration:800, once:true, offset:80});
-
 const home   = document.getElementById('home');
 const hint   = document.querySelector('.scroll-hint');
 const still  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -523,14 +509,12 @@ const topBtn = document.getElementById('top');
 const links  = document.querySelectorAll('.nav-link');
 const menuEl = document.getElementById('menu');
 const ids    = ['home','about','contact'];
-
 function update(){
   // The camera layer remains hidden; the hero now uses normal page scrolling.
   home.style.setProperty('--p', '0');
   home.classList.remove('at-eye');
   if (hint) hint.style.opacity = window.scrollY < 80 ? '1' : '0';
 }
-
 function onScroll(){
   update();
   topBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
@@ -541,19 +525,16 @@ function onScroll(){
   });
   links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
 }
-
 links.forEach(l => l.addEventListener('click', () => {
   if (menuEl.classList.contains('show')) {
     bootstrap.Collapse.getOrCreateInstance(menuEl).hide();
   }
 }));
-
 topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 window.addEventListener('scroll', onScroll, {passive:true});
 window.addEventListener('resize', update);
 onScroll();
 </script>
-
 
 <script>
   AOS.init();
