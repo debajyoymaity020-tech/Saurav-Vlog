@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlogs with Sourav | College Life, Travel and Daily Vlogs</title>
+<meta name="description" content="Vlogs with Sourav is the vlogging channel of Sourav Das, a BCA student from Contai, West Bengal. Travel, college life, fun and daily vlogs.">
+<meta name="keywords" content="Vlogs with Sourav, Sourav Das, Sourav vlog, Contai vlogger, West Bengal vlogger, college life vlog, travel vlog, daily vlog">
+<meta name="author" content="Sourav Das">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.yourwebsite.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vlogs with Sourav">
+<meta property="og:description" content="Travel, college life, fun and daily vlogs by Sourav Das from Contai, West Bengal.">
+<meta property="og:image" content="images/sourav.jpg">
+<meta property="og:url" content="https://www.yourwebsite.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070910">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sourav Das","alternateName":"Vlogs with Sourav","jobTitle":"Content Creator","address":{"@type":"PostalAddress","addressLocality":"Contai","addressRegion":"West Bengal","addressCountry":"IN"},"sameAs":["#","#","#"]}
+</script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070910;
+  --panel:#0f1422;
+  --panel-2:#161d30;
+  --line:rgba(255,255,255,.10);
+  --red:#ff2442;
+  --red-2:#ff4d67;
+  --blue:#3b82f6;
+  --cyan:#38bdf8;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:clip}
+.brush{font-family:'Kaushan Script',cursive}
+.accent{color:var(--red-2)}
+.muted-copy{color:var(--muted)}
+a{text-decoration:none}
+
+/* navbar */
+.navbar{background:rgba(7,9,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navbar-brand{font-weight:700;color:var(--text)}
+.navbar-brand i{color:var(--red);font-size:1.7rem;vertical-align:middle;margin-right:6px}
+.nav-link{color:var(--text);border-radius:8px;padding:.45rem .9rem!important;margin:0 .15rem;transition:background .2s,color .2s}
+.nav-link.active,.nav-link:hover{background:linear-gradient(135deg,var(--red),#d91b38);color:#fff;font-weight:500}
+.btn-sub{
+  background:linear-gradient(135deg,var(--red),#d91b38);color:#fff;
+  border-radius:999px;padding:.45rem 1.2rem;font-weight:600;
+  box-shadow:0 6px 20px rgba(255,36,66,.35);transition:transform .2s,filter .2s;
+}
+.btn-sub:hover{color:#fff;transform:translateY(-1px);filter:brightness(1.1)}
+
+/* hero with scroll keyframe animation matched to 1:1 studio photo */
+#home{min-height:100vh;height:auto;position:relative;--p:0}
+.hero-stick{
+  position:relative;top:auto;min-height:100vh;display:flex;align-items:center;
+  overflow:hidden;padding:78px 0 36px;
+  background:
+    radial-gradient(circle at 20% 48%,rgba(59,130,246,.24),transparent 46%),
+    radial-gradient(circle at 52% 28%,rgba(255,36,66,.18),transparent 50%),
+    var(--bg);
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center;width:100%}
+.photo-frame{position:relative;width:min(450px,86vw);aspect-ratio:1/1;margin:0 auto}
+.photo-frame > img.portrait{
+  width:100%;height:100%;object-fit:cover;border-radius:24px;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:-14px 0 42px rgba(59,130,246,.32),14px 0 42px rgba(255,36,66,.26),0 24px 55px rgba(0,0,0,.7);
+  background:linear-gradient(160deg,#161d30,#070910);
+}
+
+/* Hand + Camera calibrated for Sourav's photo (chest -> eye) */
+#cam{
+  position:absolute;width:38%;left:16%;top:51%;
+  transform-origin:center;will-change:left,top,transform;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.78));pointer-events:none;
+  animation:camLift 1s linear paused both;
+  animation-delay:calc(var(--p) * -1s);
+  display: none;
+}
+#cam img{width:100%;height:auto;display:block}
+.cam-bob{animation:handIdle 2.4s ease-in-out infinite}
+#home.at-eye .cam-bob{animation:none}
+
+#flash{
+  position:absolute;inset:0;border-radius:24px;background:#fff;opacity:0;pointer-events:none;
+  animation:shutterFlash 1s linear paused both;
+  animation-delay:calc(var(--p) * -1s);
+}
+
+@keyframes handIdle{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+@keyframes camLift{
+  0%      {left:16%; top:51%; transform:rotate(-6deg)  scale(1.00)}
+  42%     {left:28%; top:32%; transform:rotate(-2deg)  scale(0.94)}
+  78%     {left:39%; top:15%; transform:rotate(0deg)   scale(0.88)}
+  88%     {left:39%; top:16%; transform:rotate(1.5deg) scale(0.85)}
+  95%,100%{left:39%; top:15%; transform:rotate(0deg)   scale(0.88)}
+}
+@keyframes shutterFlash{
+  0%,84%  {opacity:0}
+  88%     {opacity:.8}
+  96%,100%{opacity:0}
+}
+
+.hero-text .welcome{font-family:'Kaushan Script',cursive;font-size:2rem;color:var(--cyan)}
+.hero-text h1{font-family:'Kaushan Script',cursive;font-size:clamp(3rem,7.5vw,5.8rem);line-height:1.02;margin:.25rem 0 1rem}
+.hero-text h1 span{color:var(--red-2);text-shadow:0 0 28px rgba(255,36,66,.4)}
+.tags{color:var(--muted);font-size:1.08rem}
+.lsc{font-family:'Kaushan Script',cursive;font-size:1.45rem;margin-top:1.2rem;color:var(--text)}
+.scroll-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.85rem;transition:opacity .2s}
+
+/* sections */
+section{scroll-margin-top:70px}
+.about-box{
+  background:linear-gradient(145deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);border-radius:28px;padding:3rem 2rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.about-pic{
+  width:240px;height:240px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--red);
+  box-shadow:-8px 0 32px rgba(59,130,246,.32),8px 0 32px rgba(255,36,66,.32);
+  background:linear-gradient(160deg,#161d30,#070910);
+}
+.about-box h2,.follow h2,.contact h2{font-family:'Kaushan Script',cursive;font-size:2.6rem}
+.facts li{list-style:none;padding:.55rem 0;font-size:1.08rem}
+.facts i{color:var(--cyan);margin-right:12px;font-size:1.3rem}
+.btn-main{
+  background:linear-gradient(135deg,var(--red),#d91b38);color:#fff;
+  border-radius:10px;padding:.65rem 1.5rem;font-weight:600;
+  box-shadow:0 8px 24px rgba(255,36,66,.3);transition:transform .2s,filter .2s;
+}
+.btn-main:hover{color:#fff;transform:translateY(-2px);filter:brightness(1.1)}
+
+.follow{text-align:center}
+.social{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-top:2rem}
+.social a{color:var(--text);display:block;transition:transform .25s,color .25s;font-weight:500}
+.social a:hover{transform:translateY(-8px);color:var(--cyan)}
+.social .circle{
+  width:116px;height:116px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:3.2rem;color:#fff;margin:0 auto .65rem;
+  box-shadow:0 12px 28px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.12);
+}
+.yt{background:#ff0000}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+
+.contact p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
+footer .brush{font-size:1.6rem;color:var(--text)}
+#top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--blue));color:#fff;border:0;
+  font-size:1.3rem;display:none;z-index:99;box-shadow:0 8px 20px rgba(0,0,0,.5);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .cam-bob{animation:none}
+}
+
+@media(max-width:850px){
+  .hero-grid{grid-template-columns:1fr;gap:1.25rem;text-align:center}
+  .hero-text{order:-1}
+  .hero-text .welcome{font-size:1.35rem}
+  .tags{font-size:.95rem}
+  .lsc{font-size:1.2rem;margin-top:.75rem}
+  .photo-frame{width:min(270px,72vw)}
+  .about-pic{width:180px;height:180px}
+}
+
+/* Professional creator-style color motion */
+body{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(59,130,246,.10),transparent 34%),
+    radial-gradient(ellipse at 88% 24%,rgba(255,36,66,.09),transparent 32%),
+    var(--bg);
+}
+.hero-stick::before{
+  content:"";position:absolute;inset:-20%;pointer-events:none;z-index:0;
+  background:conic-gradient(from 180deg at 50% 50%,
+    transparent 0deg,rgba(56,189,248,.10) 70deg,transparent 135deg,
+    rgba(255,36,66,.10) 220deg,transparent 300deg);
+  filter:blur(70px);opacity:.75;
+  animation:ambientDrift 18s ease-in-out infinite alternate;
+}
+.hero-stick .container{position:relative;z-index:1}
+@keyframes ambientDrift{
+  from{transform:translate3d(-2%,1%,0) rotate(0deg) scale(1)}
+  to{transform:translate3d(2%,-1%,0) rotate(18deg) scale(1.08)}
+}
+.navbar{transition:background .3s ease,box-shadow .3s ease}
+.navbar:hover{box-shadow:0 8px 30px rgba(0,0,0,.22)}
+.btn-sub,.btn-main{position:relative;overflow:hidden}
+.btn-sub::after,.btn-main::after{
+  content:"";position:absolute;top:-120%;left:-35%;width:30%;height:340%;
+  background:rgba(255,255,255,.20);transform:rotate(25deg);
+  transition:left .55s ease;
+}
+.btn-sub:hover::after,.btn-main:hover::after{left:125%}
+.photo-frame::before{
+  content:"";position:absolute;inset:-3px;border-radius:27px;z-index:-1;
+  background:linear-gradient(130deg,var(--cyan),transparent 35%,var(--red),transparent 75%,var(--blue));
+  background-size:220% 220%;animation:borderFlow 8s ease infinite;
+}
+@keyframes borderFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.about-box,.social .circle{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.about-box:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.28)}
+.social .circle:hover{box-shadow:0 14px 36px rgba(56,189,248,.18),0 12px 28px rgba(0,0,0,.5)}
+::selection{background:rgba(255,36,66,.35);color:#fff}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+:root {
+  /* Premium Black */
+  --bg: #0B0B0D;
+  --panel: #151515;
+  --panel-2: #202020;
+
+  /* Soft White */
+  --line: rgba(245, 245, 240, 0.12);
+  --text: #F5F5F0;
+  --muted: #B8B8B0;
+
+  /* Fiery Orange */
+  --red: #FF6A00;
+  --red-2: #FF8C32;
+  --blue: #FFC247;
+  --cyan: #F5A623;
+}
+
+/* Background */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: clip;
+}
+
+/* Accent */
+.accent {
+  color: var(--red-2);
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(11, 11, 13, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Active navigation */
+.nav-link.active,
+.nav-link:hover {
+  background: linear-gradient(
+    135deg,
+    var(--red),
+    var(--blue)
+  );
+  color: #0B0B0D;
+  font-weight: 600;
+}
+
+/* Subscribe button */
+.btn-sub {
+  background: linear-gradient(
+    135deg,
+    var(--red),
+    var(--blue)
+  );
+  color: #0B0B0D;
+  border-radius: 999px;
+  padding: .45rem 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(255, 106, 0, .30);
+}
+
+/* Hero background */
+.hero-stick {
+  background:
+    radial-gradient(
+      circle at 20% 48%,
+      rgba(255, 106, 0, .20),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 52% 28%,
+      rgba(255, 194, 71, .12),
+      transparent 50%
+    ),
+    var(--bg);
+}
+
+/* Portrait glow */
+.photo-frame > img.portrait {
+  border: 1px solid rgba(245, 245, 240, .14);
+
+  box-shadow:
+    -14px 0 42px rgba(255, 106, 0, .25),
+    14px 0 42px rgba(255, 194, 71, .16),
+    0 24px 55px rgba(0, 0, 0, .70);
+}
+
+/* Hero heading */
+.hero-text h1 span {
+  color: var(--red-2);
+  text-shadow: 0 0 28px rgba(255, 106, 0, .35);
+}
+
+/* Welcome text */
+.hero-text .welcome {
+  color: var(--blue);
+}
+
+/* About image */
+.about-pic {
+  border: 3px solid var(--red);
+
+  box-shadow:
+    -8px 0 32px rgba(255, 106, 0, .25),
+    8px 0 32px rgba(255, 194, 71, .16);
+}
+
+/* About icons */
+.facts i {
+  color: var(--red-2);
+}
+
+/* Main button */
+.btn-main {
+  background: linear-gradient(
+    135deg,
+    var(--red),
+    var(--blue)
+  );
+  color: #0B0B0D;
+  border-radius: 10px;
+  padding: .65rem 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(255, 106, 0, .25);
+}
+
+/* Social hover */
+.social a:hover {
+  color: var(--red-2);
+}
+
+/* Back to top */
+#top {
+  background: linear-gradient(
+    135deg,
+    var(--red),
+    var(--blue)
+  );
+  color: #0B0B0D;
+}
+
+/* Camera stays hidden */
+#cam {
+  display: none;
+}
+.whhh{
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><i class="bi bi-youtube"></i><span class="whhh">Vlogs with </span><span class="accent">Sourav</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+      <i class="bi bi-list text-white fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home"><i class="bi bi-house-fill me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-person-fill me-1"></i>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope-fill me-1"></i>Contact</a></li>
+      </ul>
+      <a class="btn-sub" href="#"><i class="bi bi-bell-fill me-1"></i>Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME: scroll lifts the hand & camera to the eye and triggers shutter flash -->
+<section id="home">
+  <div class="hero-stick">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="photo-frame">
+          <img class="portrait" src="image.png" alt="Sourav Das, vlogger from Contai, West Bengal">
+          <div id="flash"></div>
+
+          <div id="cam" aria-hidden="true">
+            <div class="cam-bob">
+              <!-- আপনার ফটোশপে কাটা আলাদা হাত+ক্যামেরা PNG থাকলে নিচের SVG বাদ দিয়ে এই লাইনটি চালু করুন:
+              <img src="images/hand-cam.png" alt="">
+              -->
+              <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 34 Q4 70 22 124" stroke="#ff2442" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <rect x="75" y="6" width="46" height="22" rx="6" fill="#181c26"/>
+                <rect x="148" y="14" width="26" height="14" rx="4" fill="#2c3344"/>
+                <rect x="44" y="16" width="18" height="8" rx="3" fill="#e2e8f0"/>
+                <rect x="25" y="24" width="180" height="96" rx="16" fill="#0d1017" stroke="#3f495c" stroke-width="3"/>
+                <rect x="25" y="24" width="180" height="24" rx="14" fill="#181d29"/>
+                <rect x="40" y="54" width="32" height="50" rx="8" fill="#070910"/>
+                <circle cx="122" cy="74" r="44" fill="#070910" stroke="#64748b" stroke-width="4"/>
+                <circle cx="122" cy="74" r="33" fill="#0f1422" stroke="#ff2442" stroke-width="2" stroke-opacity="0.8"/>
+                <circle cx="122" cy="74" r="20" fill="#161d30"/>
+                <circle cx="114" cy="66" r="7" fill="#38bdf8" opacity="0.72"/>
+                <circle cx="186" cy="40" r="5" fill="#ff2442"/>
+                <!-- Hand & Wrist -->
+                <path d="M52 198 L62 128 Q66 112 85 112 L152 112 Q168 112 164 134 L152 198 Z" fill="#d99b78"/>
+                <path d="M72 135 Q110 145 148 130" stroke="#b97856" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect x="34" y="42" width="24" height="14" rx="7" fill="#e5ab89" stroke="#b97856" stroke-width="1.5"/>
+                <rect x="30" y="60" width="28" height="14" rx="7" fill="#d99b78" stroke="#b97856" stroke-width="1.5"/>
+                <rect x="33" y="78" width="26" height="14" rx="7" fill="#d1926f" stroke="#b97856" stroke-width="1.5"/>
+                <rect x="172" y="74" width="24" height="42" rx="10" fill="#d99b78" stroke="#b97856" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-text">
+          <div class="welcome">Welcome to</div>
+          <h1>Vlogs with <span>Sourav</span></h1>
+          <div class="tags">Travel &bull; College Life &bull; Fun &bull; Daily Vlogs &amp; Much More</div>
+          <div class="lsc">Like &bull; Share &bull; Subscribe</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"><i class="bi bi-chevron-double-down"></i> Scroll</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="about-box" data-aos="fade-up">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-3 text-center" data-aos="zoom-in">
+          <img class="about-pic" src="image.png"Sourav Das" data-aos="fade-right">
+        </div>
+        <div class="col-lg-5" data-aos="fade-right" data-aos-delay="100">
+          <h2>About <span class="accent">Me</span></h2>
+          <p class="mb-2">Hey! I'm Sourav Das. I'm a BCA student and a passionate content creator.</p>
+          <p class="muted-copy">Welcome to my world of vlogging! Here I share my college days, trips, and everyday moments with you.</p>
+          <a href="#follow" class="btn-main d-inline-block mt-2">Know More</a>
+        </div>
+        <div class="col-lg-4" data-aos="fade-left" data-aos-delay="200">
+          <ul class="facts p-0 m-0">
+            <li><i class="bi bi-mortarboard-fill"></i>BCA Student</li>
+            <li><i class="bi bi-geo-alt-fill"></i>Contai, West Bengal</li>
+            <li><i class="bi bi-heart-fill"></i>Vlogging is My Passion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLLOW -->
+<section id="follow" class="follow py-5">
+  <div class="container">
+    <h2 data-aos="fade-up">Follow Me <span class="accent">On</span></h2>
+    <div class="social">
+      <a href="#" data-aos="zoom-in" aria-label="YouTube"><div class="circle yt"><i class="bi bi-youtube"></i></div>YouTube</a>
+      <a href="#" data-aos="zoom-in" data-aos-delay="150" aria-label="Facebook"><div class="circle fb"><i class="bi bi-facebook"></i></div>Facebook</a>
+      <a href="#" data-aos="zoom-in" data-aos-delay="300" aria-label="Instagram"><div class="circle ig"><i class="bi bi-instagram"></i></div>Instagram</a>
+    </div>
+    <p class="brush fs-3 mt-4" data-aos="fade-up">Let's Grow Together...</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact py-5 text-center">
+  <div class="container" data-aos="fade-up">
+    <h2>Contact <span class="accent">Me</span></h2>
+    <p>For collaboration or any query, drop a mail.</p>
+    <a class="btn-main d-inline-block" href="mailto:yourmail@example.com"><i class="bi bi-envelope-fill me-2"></i>yourmail@example.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span>&copy; 2026 Vlogs with Sourav. All Rights Reserved.</span>
+    <span class="brush">Vlogs with Sourav</span>
+    <span>Thanks for Visiting! <i class="bi bi-heart-fill text-danger"></i></span>
+  </div>
+</footer>
+
+<button id="top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:800, once:true, offset:80});
+
+const home   = document.getElementById('home');
+const hint   = document.querySelector('.scroll-hint');
+const still  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const topBtn = document.getElementById('top');
+const links  = document.querySelectorAll('.nav-link');
+const menuEl = document.getElementById('menu');
+const ids    = ['home','about','contact'];
+
+function update(){
+  // The camera layer remains hidden; the hero now uses normal page scrolling.
+  home.style.setProperty('--p', '0');
+  home.classList.remove('at-eye');
+  if (hint) hint.style.opacity = window.scrollY < 80 ? '1' : '0';
+}
+
+function onScroll(){
+  update();
+  topBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
+  let current = 'home';
+  ids.forEach(id => {
+    const s = document.getElementById(id);
+    if (s.getBoundingClientRect().top < 120) current = id;
+  });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+}
+
+links.forEach(l => l.addEventListener('click', () => {
+  if (menuEl.classList.contains('show')) {
+    bootstrap.Collapse.getOrCreateInstance(menuEl).hide();
+  }
+}));
+
+topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', update);
+onScroll();
+</script>
+
+
+<script>
+  AOS.init();
+</script>
+</body>
+</html>
