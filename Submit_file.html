@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collaboration Deals | Vlogs with Sourav</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0D">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0D;
+  --panel:#151515;
+  --panel-2:#202020;
+  --line:rgba(245,245,240,.12);
+  --text:#F5F5F0;
+  --muted:#B8B8B0;
+  --orange:#FF6A00;
+  --orange-2:#FF8C32;
+  --gold:#FFC247;
+  --error:#ff6b6b;
+  --ok:#3ddc84;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 15% 10%,rgba(255,106,0,.16),transparent 40%),
+    radial-gradient(circle at 85% 30%,rgba(255,194,71,.09),transparent 40%),
+    var(--bg);
+  color:var(--text);font-family:'Poppins',sans-serif;min-height:100vh;
+}
+a{text-decoration:none}
+.brush{font-family:'Kaushan Script',cursive}
+.accent{color:var(--orange-2)}
+
+.topbar{padding:1rem 0;border-bottom:1px solid var(--line);background:rgba(11,11,13,.92)}
+.topbar a{color:var(--text);font-weight:600}
+.topbar a:hover{color:var(--orange-2)}
+
+.form-wrap{max-width:640px;margin:2.5rem auto 4rem;padding:0 1rem}
+.form-card{
+  background:linear-gradient(145deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);border-radius:24px;padding:2.2rem 1.8rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative;
+}
+.form-card h1{font-family:'Kaushan Script',cursive;font-size:clamp(2rem,6vw,2.8rem);margin:0 0 .4rem}
+.lead-copy{color:var(--muted);margin-bottom:1.6rem}
+
+label.field-label{font-weight:500;margin-bottom:.35rem;display:block}
+label.field-label .req{color:var(--orange-2);margin-left:2px}
+.form-control,.form-select{
+  background:#0f0f11;color:var(--text);border:1px solid var(--line);
+  border-radius:12px;padding:.7rem .95rem;
+}
+.form-control::placeholder{color:#7d7d77}
+.form-control:focus,.form-select:focus{
+  background:#0f0f11;color:var(--text);border-color:var(--orange);
+  box-shadow:0 0 0 .2rem rgba(255,106,0,.22);
+}
+
+.form-select option{background:#151515;color:var(--text)}
+textarea.form-control{min-height:140px;resize:vertical}
+.is-invalid{border-color:var(--error)!important}
+.err{color:var(--error);font-size:.85rem;margin-top:.3rem;display:none}
+.err.show{display:block}
+.counter{font-size:.8rem;color:var(--muted);text-align:right;margin-top:.25rem}
+
+.btn-submit{
+  width:100%;border:0;border-radius:12px;padding:.85rem 1.5rem;font-weight:700;
+  background:linear-gradient(135deg,var(--orange),var(--gold));color:#0B0B0D;
+  box-shadow:0 8px 24px rgba(255,106,0,.28);transition:transform .2s,filter .2s;
+}
+.btn-submit:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+.btn-submit:disabled{opacity:.65;cursor:not-allowed}
+.form-error{
+  display:none;margin-top:1rem;padding:.75rem 1rem;border-radius:12px;
+  background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4);color:#ffb3b3;font-size:.92rem;
+}
+.form-error.show{display:block}
+
+/* success state */
+.success{display:none;text-align:center;padding:1.5rem 0 .5rem}
+.success.show{display:block}
+.tick{width:110px;height:110px;margin:0 auto 1.2rem;display:block}
+.tick circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:314;stroke-dashoffset:314;
+  transform:rotate(-90deg);transform-origin:center}
+.tick path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:60;stroke-dashoffset:60}
+.success.show .tick circle{animation:draw .6s ease forwards}
+.success.show .tick path{animation:draw .4s .55s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success h2{font-weight:700;font-size:1.6rem}
+.success p{color:var(--muted)}
+.btn-back{
+  display:inline-block;margin-top:.8rem;border:1px solid var(--line);color:var(--text);
+  border-radius:12px;padding:.6rem 1.4rem;font-weight:500;
+}
+.btn-back:hover{border-color:var(--orange);color:var(--orange-2)}
+
+/* honeypot */
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a href="index.html"><i class="bi bi-arrow-left me-2"></i>Back to home</a>
+    <span class="brush fs-4">Vlogs with <span class="accent">Sourav</span></span>
+  </div>
+</div>
+
+<main class="form-wrap">
+  <div class="form-card">
+
+    <div id="formArea">
+      <h1>Collaboration <span class="accent">Deals</span></h1>
+      <p class="lead-copy">Fill in the details below. Sourav will contact you by email or phone.</p>
+
+      <form id="collabForm" novalidate>
+        <div class="mb-3">
+          <label class="field-label" for="name">Your name<span class="req">*</span></label>
+          <input class="form-control" type="text" id="name" name="name" placeholder="Full name" autocomplete="name" maxlength="80" required>
+          <div class="err" id="err-name">Please enter your name (at least 2 letters).</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="field-label" for="phone">Phone number<span class="req">*</span></label>
+          <input class="form-control" type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="tel" maxlength="16" required>
+          <div class="err" id="err-phone">Please enter a valid phone number (10 digits).</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="field-label" for="email">Email<span class="req">*</span></label>
+          <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
+          <div class="err" id="err-email">Please enter a valid email address.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="field-label" for="platform">Which platform do you want to collaborate on?<span class="req">*</span></label>
+          <select class="form-select" id="platform" name="platform" required>
+            <option value="" selected disabled>Choose a platform</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+          </select>
+          <div class="err" id="err-platform">Please choose a platform.</div>
+        </div>
+
+        <div class="mb-4">
+          <label class="field-label" for="details">What kind of collab video do you want to make?<span class="req">*</span></label>
+          <textarea class="form-control" id="details" name="details" placeholder="Tell us about your idea, brand or video type" maxlength="1000" required></textarea>
+          <div class="d-flex justify-content-between">
+            <div class="err" id="err-details">Please describe your collab idea (at least 10 characters).</div>
+            <div class="counter ms-auto"><span id="count">0</span>/1000</div>
+          </div>
+        </div>
+
+        <!-- honeypot: bots fill this, humans never see it -->
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Submit</button>
+        <div class="form-error" id="formError" role="alert"></div>
+      </form>
+    </div>
+
+    <div class="success" id="success" role="status" aria-live="polite">
+      <svg class="tick" viewBox="0 0 110 110" aria-hidden="true">
+        <circle cx="55" cy="55" r="50"/>
+        <path d="M33 57 L49 73 L78 40"/>
+      </svg>
+      <h2>Request sent</h2>
+      <p>Thanks! Sourav got your details and will reach out to you soon.</p>
+      <a class="btn-back" href="index.html">Back to home</a>
+    </div>
+
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDw0LdQam4r6SNMhAmQ-yOuXsZXbAV6P_o",
+  authDomain: "saurav-vlog.firebaseapp.com",
+  projectId: "saurav-vlog",
+  storageBucket: "saurav-vlog.firebasestorage.app",
+  messagingSenderId: "9968363828",
+  appId: "1:9968363828:web:8ddf34a797dc2eb38b9d61",
+  measurementId: "G-JT70DTX0V0"
+};
+
+const EMAILJS_PUBLIC_KEY  = "UtIGTCuB9MVZ6pPbk";
+const EMAILJS_SERVICE_ID  = "service_2tpy7wg";
+const EMAILJS_TEMPLATE_ID = "template_3875ny9";
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+const form      = document.getElementById("collabForm");
+const submitBtn = document.getElementById("submitBtn");
+const formError = document.getElementById("formError");
+const details   = document.getElementById("details");
+const countEl   = document.getElementById("count");
+
+const fields = {
+  name:     { el: document.getElementById("name"),     test: v => v.trim().length >= 2 },
+  phone:    { el: document.getElementById("phone"),    test: v => /^(\+?91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")) || /^\+?\d{10,14}$/.test(v.replace(/[\s-]/g, "")) },
+  email:    { el: document.getElementById("email"),    test: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) },
+  platform: { el: document.getElementById("platform"), test: v => ["YouTube", "Instagram", "Facebook"].includes(v) },
+  details:  { el: details,                             test: v => v.trim().length >= 10 }
+};
+
+function check(key) {
+  const f = fields[key];
+  const ok = f.test(f.el.value);
+  f.el.classList.toggle("is-invalid", !ok);
+  document.getElementById("err-" + key).classList.toggle("show", !ok);
+  return ok;
+}
+
+Object.keys(fields).forEach(key => {
+  const ev = key === "platform" ? "change" : "input";
+  fields[key].el.addEventListener(ev, () => {
+    if (fields[key].el.classList.contains("is-invalid")) check(key);
+  });
+  fields[key].el.addEventListener("blur", () => { if (fields[key].el.value) check(key); });
+});
+
+details.addEventListener("input", () => { countEl.textContent = details.value.length; });
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  formError.classList.remove("show");
+
+  // every field is required, nothing is skipped
+  const results = Object.keys(fields).map(check);
+  if (results.includes(false)) {
+    const firstBad = Object.keys(fields).find(k => !fields[k].test(fields[k].el.value));
+    fields[firstBad].el.focus();
+    return;
+  }
+
+  // bots fill the hidden field, so silently pretend success
+  if (document.getElementById("website").value) { showSuccess(); return; }
+
+  // simple client-side rate limit: one request per minute per browser
+  const last = Number(localStorage.getItem("collabLastSent") || 0);
+  if (Date.now() - last < 60000) {
+    formError.textContent = "Please wait a minute before sending another request.";
+    formError.classList.add("show");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+
+  const payload = {
+    name:     fields.name.el.value.trim(),
+    phone:    fields.phone.el.value.trim(),
+    email:    fields.email.el.value.trim(),
+    platform: fields.platform.el.value,
+    details:  fields.details.el.value.trim()
+  };
+
+  try {
+    await addDoc(collection(db, "collabRequests"), {
+      ...payload,
+      createdAt: serverTimestamp()
+    });
+
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload, {
+      publicKey: EMAILJS_PUBLIC_KEY
+    });
+
+    try { localStorage.setItem("collabLastSent", String(Date.now())); } catch (_) {}
+    showSuccess();
+  } catch (err) {
+    console.error(err);
+    formError.textContent = "Could not send your request. Check your internet and try again.";
+    formError.classList.add("show");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit";
+  }
+});
+
+function showSuccess() {
+  document.getElementById("formArea").style.display = "none";
+  document.getElementById("success").classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
